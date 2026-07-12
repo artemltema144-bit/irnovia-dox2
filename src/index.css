@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Кастомный ретро-скроллбар */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(210, 190, 150, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(45, 31, 16, 0.4);
+  border-radius: 4px;
+  border: 2px solid #fbf4e2;
+}
+
+body {
+  font-family: 'Courier Prime', Courier, monospace;
+}
+
+/* Разметка амбарной книги (горизонтальные линии) */
+.ledger-lines {
+  background-image: linear-gradient(rgba(26, 54, 93, 0.08) 1px, transparent 1px);
+  background-size: 100% 24px;
+  line-height: 24px;
+}
+
+/* Эффект старой плотной бумаги */
+.aged-paper {
+  background-color: #fbf4e2;
+  box-shadow:
+    0 1px 3px rgba(0,0,0,0.2),
+    0 4px 15px rgba(0,0,0,0.15);
+  position: relative;
+  border: 1px solid #e1d3b5;
+}
+
+/* Красные вертикальные поля слева */
+.ledger-margin-left::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 48px;
+  width: 1px;
+  background-color: rgba(220, 50, 50, 0.25);
+  pointer-events: none;
+}
+
+/* Анимация удара штампа */
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.8) rotate(-15deg);
+    filter: blur(4px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.9) rotate(-10deg);
+    filter: blur(0px);
+  }
+  100% {
+    transform: scale(1) rotate(-10deg);
+  }
+}
+.animate-stamp-slam {
+  animation: stamp-slam 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Скольжение бумаги снизу вверх */
+@keyframes paper-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-paper-slide {
+  animation: paper-slide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ink-text-blue { color: #1a365d; }
+.ink-text-black { color: #1a1a1a; }
+.ink-text-red { color: #b91c1c; }
